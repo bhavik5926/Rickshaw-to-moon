@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>$RICKSHAW | Rickshaw To Moon - Desi Space Runner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #070b14; color: #f3f4f6; overflow-x: hidden; }
+        .neon-glow { text-shadow: 0 0 12px rgba(34, 197, 94, 0.7); }
+        .card-glow { box-shadow: 0 0 25px rgba(34, 197, 94, 0.12); }
+        canvas { touch-action: none; display: block; }
+    </style>
+</head>
+<body class="bg-slate-950 text-white min-h-screen">
+
+    <!-- Top Announcement Bar & Language Toggle -->
+    <div class="bg-gradient-to-r from-emerald-500 via-yellow-400 to-emerald-500 text-slate-950 font-extrabold px-3 py-2 text-[11px] md:text-sm flex justify-between items-center gap-2">
+        <div class="truncate">
+            🚀 10% Game & Airdrop Pool (100M $RICKSHAW) • Pump.fun Launch Ready! 🛺
+        </div>
+        <button onclick="toggleLanguage()" id="langBtn" class="bg-slate-950 text-emerald-400 px-3 py-1 rounded-full text-[11px] hover:bg-slate-900 transition font-bold shrink-0 border border-emerald-500/40">
+            🇮🇳 Hinglish
+        </button>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center border-b border-slate-800/80">
+        <div class="flex items-center gap-2.5">
+            <span class="text-3xl">🛺</span>
+            <div>
+                <h1 class="font-black text-lg md:text-xl tracking-wider text-emerald-400 neon-glow">RICKSHAW<span class="text-yellow-400">TO</span>MOON</h1>
+                <p class="text-[10px] text-slate-400">Solana Meme Coin + Desi Space P2E</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <a href="https://t.me/+V1PyhY2kM4A3MGQ1" target="_blank" rel="noopener noreferrer" class="bg-sky-500/15 border border-sky-500/40 hover:bg-sky-500/25 text-sky-300 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 transition">
+                💬 Telegram
+            </a>
+            <a href="https://x.com/RickshawToMoon" target="_blank" rel="noopener noreferrer" class="bg-slate-800 hover:bg-slate-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 transition border border-slate-700">
+                𝕏 Follow
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-4 pt-8 pb-6 text-center">
+        <div id="inviteBanner" class="hidden mb-5 bg-emerald-950/90 border border-emerald-500/50 p-3 rounded-xl max-w-lg mx-auto text-emerald-300 text-xs font-semibold">
+            ✨ <span id="invitedByText">Invited by Driver! 2X Nitro Multiplier Active!</span>
+        </div>
+
+        <div class="inline-block bg-yellow-500/10 text-yellow-300 border border-yellow-500/30 px-4 py-1 rounded-full text-xs font-bold mb-4">
+            🔥 FIRST INTERSTELLAR AUTO-RICKSHAW ON SOLANA
+        </div>
+        <h2 id="heroTitle" class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight mb-4 leading-tight">
+            Take the <span class="text-emerald-400">Desi Rickshaw</span> <br>Straight to <span class="text-yellow-400">$5M Moon!</span> 🌕
+        </h2>
+        <p id="heroDesc" class="text-slate-400 max-w-2xl mx-auto text-xs sm:text-sm md:text-base mb-6">
+            Zero rugs, 100% Desi Jugaad. Drive your rocket-powered auto through asteroids, collect Cutting Chai boosts & SOL, and claim your share of the 10% Airdrop Pool!
+        </p>
+
+        <!-- CA Box -->
+        <div class="max-w-xl mx-auto bg-slate-900/90 border border-slate-800 p-3.5 rounded-2xl card-glow mb-6">
+            <div class="text-[11px] text-slate-400 mb-1.5 font-bold flex justify-between">
+                <span id="caLabel">CONTRACT ADDRESS (CA)</span>
+                <span class="text-emerald-400 animate-pulse">● PUMP.FUN LAUNCH</span>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-950 p-2 rounded-xl border border-slate-800">
+                <input type="text" id="caInput" readonly value="Launching on Pump.fun • Join TG for Instant CA" class="bg-transparent text-xs text-emerald-300 w-full px-2 outline-none font-mono">
+                <button onclick="copyCA()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-3.5 py-1.5 rounded-lg text-xs transition shrink-0">Copy</button>
+            </div>
+        </div>
+
+        <!-- Sawari Referral & Nitro Box -->
+        <div class="max-w-xl mx-auto bg-slate-900/80 border border-slate-800 p-4 rounded-2xl mb-6">
+            <div class="flex justify-between items-center mb-2">
+                <h3 class="text-xs sm:text-sm font-extrabold text-yellow-400">🛺 Sawari Bulao (Refer 3 = 2X Nitro)</h3>
+                <span id="sawariCount" class="bg-emerald-500/20 text-emerald-300 text-xs px-3 py-1 rounded-full font-extrabold">Sawari: 0 / 3</span>
+            </div>
+            <p id="refDesc" class="text-[11px] sm:text-xs text-slate-400 mb-3">Invite 3 Sawaris to unlock <strong class="text-white">Permanent 2X Score & Airdrop Multiplier</strong> in the game!</p>
+            <div class="flex gap-2">
+                <input type="text" id="refLinkInput" readonly value="Click 'Get Link' to generate your Sawari link 👇" class="bg-slate-950 text-xs text-slate-300 w-full px-3 py-2 rounded-lg border border-slate-800 outline-none">
+                <button onclick="generateRefLink()" class="bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-extrabold px-4 py-2 rounded-lg text-xs shrink-0">Get Link</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FULL-FEATURED SPACE RICKSHAW GAME (Original Size & Controls) -->
+    <section id="gameSection" class="max-w-4xl mx-auto px-4 mb-16">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-4 md:p-6 card-glow">
+
+            <!-- Game Top Header & Live MC Progress -->
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                <div>
+                    <h3 class="text-base sm:text-xl font-black text-emerald-400 flex items-center gap-1.5">
+                        🚀 Space Rickshaw Runner
+                        <span id="nitroBadge" class="hidden bg-yellow-400 text-slate-950 text-[10px] px-2 py-0.5 rounded-full font-black">⚡ 2X NITRO</span>
+                    </h3>
+                    <p class="text-[11px] text-slate-400">Drag / Touch or Arrow Keys / WASD • ☕ Chai = Shield + 2X</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleSound()" id="soundBtn" class="bg-slate-950 border border-slate-800 px-2.5 py-1.5 rounded-xl text-xs">🔊</button>
+                    <div class="bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800 text-xs font-extrabold text-emerald-400">
+                        <span id="scoreDisplay">0</span> KM
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Market Cap Milestone Bar -->
+            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 mb-3">
+                <div class="flex justify-between text-[10px] font-bold text-slate-400 mb-1">
+                    <span>🌍 Earth ($0)</span>
+                    <span id="milestoneLabel" class="text-yellow-400">Stage: Launchpad</span>
+                    <span>🌕 Moon ($5M MC)</span>
+                </div>
+                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                    <div id="mcProgressBar" class="bg-gradient-to-r from-emerald-500 via-yellow-400 to-emerald-400 h-full w-2 transition-all duration-200"></div>
+                </div>
+            </div>
+
+            <!-- Game Canvas Container (Original Responsive Aspect Ratio) -->
+            <div id="canvasWrapper" class="relative w-full aspect-[3/4] sm:aspect-[4/3] md:aspect-[16/9] bg-slate-950 rounded-2xl overflow-hidden border border-slate-800">
+                <canvas id="gameCanvas" class="w-full h-full cursor-pointer"></canvas>
+
+                <!-- Active Powerup Indicator -->
+                <div id="chaiIndicator" class="hidden absolute top-3 left-1/2 -translate-x-1/2 bg-amber-500/90 text-slate-950 font-black text-xs px-4 py-1 rounded-full shadow-lg animate-bounce">
+                    ☕ CUTTING CHAI SHIELD ACTIVE! (2X)
+                </div>
+
+                <!-- Start Overlay -->
+                <div id="startOverlay" class="absolute inset-0 bg-slate-950/90 flex flex-col items-center justify-center p-5 text-center">
+                    <div class="text-5xl mb-2">🛺🔥</div>
+                    <h4 class="text-2xl font-black text-white mb-1">Desi Space Rickshaw</h4>
+                    <p class="text-xs text-slate-400 max-w-xs mb-4">
+                        Dodge <span class="text-rose-400 font-bold">Red FUD Candles</span> & <span class="text-orange-400 font-bold">Asteroids</span>.<br>
+                        Grab <span class="text-yellow-400 font-bold">🪙 SOL (+50)</span>, <span class="text-emerald-400 font-bold">🛺 $RICKSHAW (+100)</span> & <span class="text-amber-400 font-bold">☕ Cutting Chai</span>!
+                    </p>
+                    <button onclick="startGame()" class="bg-gradient-to-r from-emerald-500 to-green-400 hover:from-emerald-400 hover:to-green-300 text-slate-950 font-black px-8 py-3.5 rounded-2xl text-sm shadow-lg shadow-emerald-500/30 transition transform hover:scale-105 mb-4">
+                        START METER & FLY 🚀
+                    </button>
+                    <button onclick="toggleLeaderboard()" class="text-xs text-yellow-400 underline font-bold">
+                        🏆 View Top 10 Drivers Leaderboard
+                    </button>
+                </div>
+
+                <!-- Leaderboard Overlay -->
+                <div id="leaderboardOverlay" class="hidden absolute inset-0 bg-slate-950/95 flex flex-col items-center justify-center p-5 text-center">
+                    <h4 class="text-xl font-black text-yellow-400 mb-3">🏆 Top Space Rickshaw Drivers</h4>
+                    <div id="leaderboardList" class="w-full max-w-xs bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs space-y-1.5 mb-4 max-h-64 overflow-y-auto text-left"></div>
+                    <button onclick="toggleLeaderboard()" class="bg-slate-800 text-white px-6 py-2 rounded-xl text-xs font-bold">Close</button>
+                </div>
+
+                <!-- Game Over & Airdrop Claim Overlay -->
+                <div id="gameOverOverlay" class="hidden absolute inset-0 bg-slate-950/95 flex flex-col items-center justify-center p-4 text-center overflow-y-auto">
+                    <h4 class="text-2xl font-black text-rose-500">💥 Meter Down! Crashed!</h4>
+                    <p class="text-xs text-slate-300 mb-3">
+                        Distance: <span id="finalScore" class="text-emerald-400 font-black text-base">0</span> KM •
+                        Airdrop Points: <span id="airdropPoints" class="text-yellow-400 font-black">0</span> PTS
+                    </p>
+
+                    <!-- Airdrop Registration Card -->
+                    <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-2xl max-w-sm w-full mb-3 text-left">
+                        <div class="text-[11px] font-bold text-emerald-400 mb-2">🎟️ Lock Score for 10% Airdrop Pool:</div>
+                        <input type="text" id="claimWallet" placeholder="Paste Solana Wallet Address..." class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-xs text-white mb-2 outline-none">
+                        <input type="text" id="claimTg" placeholder="Your Telegram @username" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-xs text-white mb-2.5 outline-none">
+                        <button onclick="submitAirdrop()" id="claimBtn" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2.5 rounded-xl text-xs transition">
+                            CLAIM AIRDROP ALLOCATION ✅
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <button onclick="shareOnX()" class="bg-slate-800 hover:bg-slate-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700">
+                            𝕏 Share Score
+                        </button>
+                        <button onclick="copyTgProof()" class="bg-sky-600 hover:bg-sky-500 text-white px-3.5 py-2 rounded-xl text-xs font-bold">
+                            📋 Copy TG Proof
+                        </button>
+                        <button onclick="startGame()" class="bg-yellow-400 hover:bg-yellow-300 text-slate-950 px-4 py-2 rounded-xl text-xs font-black">
+                            Play Again 🔄
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tokenomics Section -->
+    <section class="max-w-6xl mx-auto px-4 mb-16">
+        <div class="text-center mb-8">
+            <h3 id="tokenomicsHeader" class="text-2xl sm:text-3xl font-black text-emerald-400 mb-1">Tokenomics (1 Billion Supply)</h3>
+            <p class="text-slate-400 text-xs sm:text-sm">Fair launch on Pump.fun • 100% LP Burned on Raydium</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl text-center card-glow">
+                <div class="text-2xl sm:text-3xl font-black text-emerald-400 mb-1">75%</div>
+                <h4 class="font-bold text-xs sm:text-sm mb-1">Public & Liquidity</h4>
+                <p class="text-[11px] text-slate-400">Bonding curve & auto Raydium LP burn.</p>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl text-center card-glow">
+                <div class="text-2xl sm:text-3xl font-black text-yellow-400 mb-1">10%</div>
+                <h4 class="font-bold text-xs sm:text-sm mb-1">Game & Airdrop</h4>
+                <p class="text-[11px] text-slate-400">100M tokens for Space Rickshaw drivers.</p>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl text-center card-glow">
+                <div class="text-2xl sm:text-3xl font-black text-sky-400 mb-1">10%</div>
+                <h4 class="font-bold text-xs sm:text-sm mb-1">Marketing & Raids</h4>
+                <p class="text-[11px] text-slate-400">X calls, DexScreener & trending boosts.</p>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl text-center card-glow">
+                <div class="text-2xl sm:text-3xl font-black text-purple-400 mb-1">5%</div>
+                <h4 class="font-bold text-xs sm:text-sm mb-1">Dev Allocation</h4>
+                <p class="text-[11px] text-slate-400">Transparent team & ecosystem reserve.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="max-w-6xl mx-auto px-4 py-8 border-t border-slate-800 text-center text-xs text-slate-500">
+        <p class="mb-2">© 2026 $RICKSHAW (Rickshaw To Moon). Entertainment meme token on Solana.</p>
+        <div class="flex justify-center gap-4 text-emerald-400 font-bold">
+            <a href="https://t.me/+V1PyhY2kM4A3MGQ1" target="_blank" rel="noopener noreferrer" class="hover:underline">Telegram Community</a>
+            <span>•</span>
+            <a href="https://x.com/RickshawToMoon" target="_blank" rel="noopener noreferrer" class="hover:underline">X (@RickshawToMoon)</a>
+        </div>
+    </footer>
+
+    <script>
+        // Paste your Google Apps Script Web App URL inside quotes when ready:
+        const GOOGLE_SCRIPT_URL = "";
+
+        // Sound Synthesizer (Zero external audio files = 0 bandwidth)
+        let soundEnabled = true;
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playTone(freq, type, duration) {
+            if (!soundEnabled) return;
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+        }
+
+        // Language Switcher
+        let isHinglish = false;
+        function toggleLanguage() {
+            isHinglish = !isHinglish;
+            document.getElementById('langBtn').textContent = isHinglish ? "🇺🇸 English" : "🇮🇳 Hinglish";
+            document.getElementById('heroTitle').innerHTML = isHinglish
+                ? `Apni <span class="text-emerald-400">Desi Rickshaw</span> ko <br>Seedha <span class="text-yellow-400">$5M Chand</span> Par Le Chalo! 🌕`
+                : `Take the <span class="text-emerald-400">Desi Rickshaw</span> <br>Straight to <span class="text-yellow-400">$5M Moon!</span> 🌕`;
+            document.getElementById('heroDesc').textContent = isHinglish
+                ? `No rug pull, sirf 100% Desi Jugaad! Space mein rickshaw uda kar asteroids se bacho, Cutting Chai & SOL pakdo aur 10% Airdrop pool mein apna hissa lock karo!`
+                : `Zero rugs, 100% Desi Jugaad. Drive your rocket-powered auto through asteroids, collect Cutting Chai boosts & SOL, and claim your share of the 10% Airdrop Pool!`;
+            document.getElementById('refDesc').innerHTML = isHinglish
+                ? `3 Sawari invite karo aur game mein <strong class="text-white">Permanent 2X Score & Airdrop Multiplier</strong> unlock karo!`
+                : `Invite 3 Sawaris to unlock <strong class="text-white">Permanent 2X Score & Airdrop Multiplier</strong> in the game!`;
+        }
+
+        function copyCA() {
+            const val = document.getElementById('caInput').value;
+            navigator.clipboard.writeText(val);
+            alert("Copied: " + val);
+        }
+
+        // Sawari Referral System
+        let sawariCount = parseInt(localStorage.getItem('sawariCount') || '0');
+        let isNitroActive = sawariCount >= 3;
+        const urlParams = new URLSearchParams(window.location.search);
+        const refBy = urlParams.get('ref');
+
+        if (refBy) {
+            document.getElementById('inviteBanner').classList.remove('hidden');
+            document.getElementById('invitedByText').textContent = `Invited by Driver ${refBy}! 2X Nitro Multiplier Active!`;
+            isNitroActive = true;
+        }
+        function updateSawariUI() {
+            document.getElementById('sawariCount').textContent = `Sawari: ${sawariCount} / 3`;
+            if (isNitroActive) document.getElementById('nitroBadge').classList.remove('hidden');
+        }
+        updateSawariUI();
+
+        function generateRefLink() {
+            const handle = prompt("Enter your Telegram @username or Solana Wallet:", "@DesiDriver");
+            if (handle && handle.trim()) {
+                const link = `${window.location.origin}${window.location.pathname}?ref=${encodeURIComponent(handle.trim())}`;
+                document.getElementById('refLinkInput').value = link;
+                navigator.clipboard.writeText(link);
+                sawariCount = Math.min(3, sawariCount + 1);
+                localStorage.setItem('sawariCount', sawariCount);
+                if (sawariCount >= 3) isNitroActive = true;
+                updateSawariUI();
+                alert("Sawari Link Copied! Share in Telegram & X to keep 2X Nitro active.");
+            }
+        }
+
+        // Canvas & Custom Desi Rickshaw Drawing Engine
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            const box = document.getElementById('canvasWrapper');
+            canvas.width = box.clientWidth;
+            canvas.height = box.clientHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        let gameRunning = false;
+        let score = 0;
+        let chaiTimer = 0;
+        let stars = Array.from({ length: 45 }, () => ({
+            x: Math.random() * 800,
+            y: Math.random() * 600,
+            size: Math.random() * 2 + 1,
+            speed: Math.random() * 2 + 1
+        }));
+
+        let rickshaw = { x: 150, y: 300, w: 54, h: 74, speed: 7 };
+        let items = [];
+        let keys = {};
+        let isDragging = false;
+
+        window.addEventListener('keydown', e => keys[e.key] = true);
+        window.addEventListener('keyup', e => keys[e.key] = false);
+
+        function movePointer(clientX, clientY) {
+            if (!gameRunning) return;
+            const rect = canvas.getBoundingClientRect();
+            rickshaw.x = (clientX - rect.left) - rickshaw.w / 2;
+            rickshaw.y = (clientY - rect.top) - rickshaw.h / 2;
+        }
+        canvas.addEventListener('touchstart', e => { isDragging = true; movePointer(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+        canvas.addEventListener('touchmove', e => { if (isDragging) movePointer(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+        canvas.addEventListener('touchend', () => isDragging = false);
+        canvas.addEventListener('mousedown', e => { isDragging = true; movePointer(e.clientX, e.clientY); });
+        canvas.addEventListener('mousemove', e => { if (isDragging) movePointer(e.clientX, e.clientY); });
+        window.addEventListener('mouseup', () => isDragging = false);
+
+        function drawDesiRickshaw(x, y, w, h, hasShield) {
+            ctx.save();
+            ctx.translate(x + w / 2, y + h / 2);
+
+            const flameH = 14 + Math.random() * 12;
+            ctx.fillStyle = hasShield ? '#38bdf8' : '#f97316';
+            ctx.beginPath();
+            ctx.moveTo(-14, h / 2 - 4);
+            ctx.lineTo(-8, h / 2 + flameH);
+            ctx.lineTo(-2, h / 2 - 4);
+            ctx.moveTo(2, h / 2 - 4);
+            ctx.lineTo(8, h / 2 + flameH);
+            ctx.lineTo(14, h / 2 - 4);
+            ctx.fill();
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillRect(-w / 2 - 3, 4, 6, 24);
+            ctx.fillRect(w / 2 - 3, 4, 6, 24);
+
+            ctx.fillStyle = '#16a34a';
+            ctx.beginPath();
+            ctx.roundRect(-w / 2 + 3, -4, w - 6, h / 2, 8);
+            ctx.fill();
+
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath();
+            ctx.roundRect(-w / 2 + 5, -h / 2 + 8, w - 10, h / 2 - 6, [14, 14, 4, 4]);
+            ctx.fill();
+
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(-w / 2 + 10, -h / 2 + 14, w - 20, 12);
+
+            ctx.fillStyle = '#fb923c';
+            for (let gx = -12; gx <= 12; gx += 6) {
+                ctx.beginPath();
+                ctx.arc(gx, -4, 2.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath();
+            ctx.arc(0, -h / 2 + 6, 4, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (hasShield) {
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.arc(0, 0, w * 0.85, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        function startGame() {
+            resizeCanvas();
+            document.getElementById('startOverlay').classList.add('hidden');
+            document.getElementById('gameOverOverlay').classList.add('hidden');
+            document.getElementById('leaderboardOverlay').classList.add('hidden');
+            score = 0;
+            chaiTimer = 0;
+            items = [];
+            rickshaw.x = canvas.width / 2 - rickshaw.w / 2;
+            rickshaw.y = canvas.height - 95;
+            gameRunning = true;
+            playTone(520, 'triangle', 0.15);
+            requestAnimationFrame(gameLoop);
+        }
+
+        function spawnEntity() {
+            const r = Math.random();
+            if (r < 0.042) {
+                const isFud = Math.random() > 0.45;
+                items.push({
+                    kind: isFud ? 'fud' : 'asteroid',
+                    x: Math.random() * (canvas.width - 36),
+                    y: -50,
+                    w: isFud ? 22 : 34,
+                    h: isFud ? 46 : 34,
+                    speed: 3.8 + Math.min(4.5, score / 1500) + Math.random() * 2
+                });
+            } else if (r < 0.068) {
+                const roll = Math.random();
+                let kind = 'sol';
+                if (roll > 0.88) kind = 'chai';
+                else if (roll > 0.55) kind = 'token';
+                items.push({
+                    kind,
+                    x: Math.random() * (canvas.width - 32),
+                    y: -40,
+                    w: 30,
+                    h: 30,
+                    speed: 3.5 + Math.random() * 1.5
+                });
+            }
+        }
+
+        function updateGame() {
+            if (keys['ArrowLeft'] || keys['a']) rickshaw.x -= rickshaw.speed;
+            if (keys['ArrowRight'] || keys['d']) rickshaw.x += rickshaw.speed;
+            if (keys['ArrowUp'] || keys['w']) rickshaw.y -= rickshaw.speed;
+            if (keys['ArrowDown'] || keys['s']) rickshaw.y += rickshaw.speed;
+
+            rickshaw.x = Math.max(4, Math.min(canvas.width - rickshaw.w - 4, rickshaw.x));
+            rickshaw.y = Math.max(20, Math.min(canvas.height - rickshaw.h - 10, rickshaw.y));
+
+            if (chaiTimer > 0) {
+                chaiTimer--;
+                document.getElementById('chaiIndicator').classList.remove('hidden');
+            } else {
+                document.getElementById('chaiIndicator').classList.add('hidden');
+            }
+
+            const mult = (isNitroActive ? 2 : 1) * (chaiTimer > 0 ? 2 : 1);
+            score += mult;
+            document.getElementById('scoreDisplay').textContent = score.toLocaleString();
+
+            const pct = Math.min(100, (score / 5000) * 100);
+            document.getElementById('mcProgressBar').style.width = Math.max(3, pct) + '%';
+            const stage = score < 1000 ? 'Earth Orbit ($100k)' : score < 3000 ? 'Stratosphere ($1M)' : score < 5000 ? 'Approaching Moon ($3M)' : '🌕 $5M MOON REACHED!';
+            document.getElementById('milestoneLabel').textContent = stage;
+
+            spawnEntity();
+
+            for (let i = items.length - 1; i >= 0; i--) {
+                const it = items[i];
+                it.y += it.speed;
+
+                const hit = rickshaw.x + 6 < it.x + it.w &&
+                            rickshaw.x + rickshaw.w - 6 > it.x &&
+                            rickshaw.y + 6 < it.y + it.h &&
+                            rickshaw.y + rickshaw.h - 6 > it.y;
+
+                if (hit) {
+                    if (it.kind === 'sol') {
+                        score += 50 * mult;
+                        playTone(880, 'sine', 0.1);
+                        items.splice(i, 1);
+                        continue;
+                    } else if (it.kind === 'token') {
+                        score += 100 * mult;
+                        playTone(1046, 'triangle', 0.12);
+                        items.splice(i, 1);
+                        continue;
+                    } else if (it.kind === 'chai') {
+                        chaiTimer = 300;
+                        playTone(660, 'sine', 0.25);
+                        items.splice(i, 1);
+                        continue;
+                    } else if (chaiTimer <= 0) {
+                        playTone(140, 'sawtooth', 0.35);
+                        endGame();
+                        return;
+                    } else {
+                        score += 25;
+                        items.splice(i, 1);
+                        continue;
+                    }
+                }
+                if (it.y > canvas.height + 50) items.splice(i, 1);
+            }
+        }
+
+        function drawGame() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#e2e8f0';
+            for (const s of stars) {
+                s.y += s.speed + (chaiTimer > 0 ? 4 : 0);
+                if (s.y > canvas.height) { s.y = 0; s.x = Math.random() * canvas.width; }
+                ctx.fillRect(s.x, s.y, s.size, s.size);
+            }
+
+            for (const it of items) {
+                if (it.kind === 'fud') {
+                    ctx.fillStyle = '#ef4444';
+                    ctx.fillRect(it.x + it.w / 2 - 1.5, it.y - 6, 3, it.h + 12);
+                    ctx.fillRect(it.x, it.y, it.w, it.h);
+                } else if (it.kind === 'asteroid') {
+                    ctx.font = '30px sans-serif';
+                    ctx.fillText('☄️', it.x, it.y + 28);
+                } else if (it.kind === 'sol') {
+                    ctx.font = '26px sans-serif';
+                    ctx.fillText('🪙', it.x, it.y + 24);
+                } else if (it.kind === 'token') {
+                    ctx.font = '26px sans-serif';
+                    ctx.fillText('🛺', it.x, it.y + 24);
+                } else if (it.kind === 'chai') {
+                    ctx.font = '28px sans-serif';
+                    ctx.fillText('☕', it.x, it.y + 26);
+                }
+            }
+
+            drawDesiRickshaw(rickshaw.x, rickshaw.y, rickshaw.w, rickshaw.h, chaiTimer > 0);
+        }
+
+        function gameLoop() {
+            if (!gameRunning) return;
+            updateGame();
+            drawGame();
+            requestAnimationFrame(gameLoop);
+        }
+
+        function endGame() {
+            gameRunning = false;
+            document.getElementById('finalScore').textContent = score.toLocaleString();
+            document.getElementById('airdropPoints').textContent = Math.floor(score / 10).toLocaleString();
+            document.getElementById('gameOverOverlay').classList.remove('hidden');
+            saveLeaderboard(score);
+        }
+
+        function saveLeaderboard(newScore) {
+            let board = JSON.parse(localStorage.getItem('rickshawLeaderboard') || '[{"name":"@DesiWhale","score":4850},{"name":"@SolanaRaja","score":3920},{"name":"@AutoDriver01","score":3100}]');
+            const savedTg = localStorage.getItem('savedTgHandle') || 'You (Driver)';
+            board.push({ name: savedTg, score: newScore });
+            board.sort((a, b) => b.score - a.score);
+            board = board.slice(0, 10);
+            localStorage.setItem('rickshawLeaderboard', JSON.stringify(board));
+        }
+
+        function toggleLeaderboard() {
+            const el = document.getElementById('leaderboardOverlay');
+            el.classList.toggle('hidden');
+            if (!el.classList.contains('hidden')) {
+                const board = JSON.parse(localStorage.getItem('rickshawLeaderboard') || '[{"name":"@DesiWhale","score":4850},{"name":"@SolanaRaja","score":3920},{"name":"@AutoDriver01","score":3100}]');
+                document.getElementById('leaderboardList').innerHTML = board.map((b, idx) =>
+                    `<div class="flex justify-between items-center border-b border-slate-800 pb-1">
+                        <span><strong class="text-yellow-400">#${idx + 1}</strong> ${b.name}</span>
+                        <span class="text-emerald-400 font-bold">${b.score.toLocaleString()} KM</span>
+                    </div>`
+                ).join('');
+            }
+        }
+
+        function submitAirdrop() {
+            const wallet = document.getElementById('claimWallet').value.trim();
+            const tg = document.getElementById('claimTg').value.trim();
+            if (!wallet || !tg) {
+                alert("Please enter both your Solana Wallet Address and Telegram @username!");
+                return;
+            }
+            localStorage.setItem('savedTgHandle', tg);
+            const payload = {
+                timestamp: new Date().toISOString(),
+                wallet,
+                telegram: tg,
+                score,
+                referredBy: refBy || 'Direct'
+            };
+
+            if (GOOGLE_SCRIPT_URL) {
+                fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+            }
+            let claims = JSON.parse(localStorage.getItem('rickshawClaims') || '[]');
+            claims.push(payload);
+            localStorage.setItem('rickshawClaims', JSON.stringify(claims));
+            document.getElementById('claimBtn').textContent = "✅ LOCKED FOR 10% AIRDROP!";
+            alert("🎉 Airdrop Points Locked! Share your score in Telegram to qualify.");
+        }
+
+        function shareOnX() {
+            const txt = encodeURIComponent(`I just drove my $RICKSHAW ${score.toLocaleString()} KM into space towards $5M MC! 🛺🌕\n\nPlay & earn from the 10% Airdrop Pool 👇\n@RickshawToMoon #Solana #Pumpfun`);
+            window.open(`https://x.com/intent/tweet?text=${txt}`, '_blank');
+        }
+
+        function copyTgProof() {
+            const proof = `🛺 $RICKSHAW Space Driver Proof!\nDistance: ${score.toLocaleString()} KM\nAirdrop Points: ${Math.floor(score / 10).toLocaleString()} PTS\nReady for $5M Moon! 🚀`;
+            navigator.clipboard.writeText(proof);
+            alert("Proof copied! Paste it in our Telegram group with your screenshot.");
+        }
+    </script>
+</body>
+</html>
