@@ -18,52 +18,54 @@
     <!-- Top Announcement Bar & Language Toggle -->
     <div class="bg-gradient-to-r from-emerald-500 via-yellow-400 to-emerald-500 text-slate-950 font-extrabold px-3 py-2 text-[11px] md:text-sm flex justify-between items-center gap-2">
         <div class="truncate">
-            🚀 10% Game & Airdrop Pool (100M $RICKSHAW) • Pump.fun Launch Ready! 🛺
+            🚀 10% Game & Airdrop Pool (100M $RICKSHAW) • Early 300 Drivers! 🛺
         </div>
-        <button onclick="toggleLanguage()" id="langBtn" class="bg-slate-950 text-emerald-400 px-3 py-1 rounded-full text-[11px] hover:bg-slate-900 transition font-bold shrink-0 border border-emerald-500/40">
+        <button onclick="toggleLanguage()" id="langBtn" class="bg-slate-950 text-emerald-400 px-2.5 py-1 rounded-full text-[11px] hover:bg-slate-900 transition font-bold shrink-0 border border-emerald-500/40">
             🇮🇳 Hinglish
         </button>
     </div>
 
-    <!-- Navigation Header -->
-    <header class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center border-b border-slate-800/80">
-        <div class="flex items-center gap-2.5">
-            <span class="text-3xl">🛺</span>
-            <div>
-                <h1 class="font-black text-lg md:text-xl tracking-wider text-emerald-400 neon-glow">RICKSHAW<span class="text-yellow-400">TO</span>MOON</h1>
-                <p class="text-[10px] text-slate-400">Solana Meme Coin + Desi Space P2E</p>
+    <!-- Navigation Header (Mobile Responsive - X Button Won't Cut) -->
+    <header class="max-w-6xl mx-auto px-3 sm:px-4 py-3.5 flex justify-between items-center gap-2 border-b border-slate-800/80">
+        <div class="flex items-center gap-2 min-w-0">
+            <span class="text-2xl sm:text-3xl shrink-0">🛺</span>
+            <div class="min-w-0">
+                <h1 class="font-black text-sm sm:text-lg md:text-xl tracking-wide text-emerald-400 neon-glow truncate">
+                    RICKSHAW<span class="text-yellow-400">TO</span>MOON
+                </h1>
+                <p class="text-[9px] sm:text-[10px] text-slate-400 truncate">Solana Meme + Desi Space P2E</p>
             </div>
         </div>
-        <div class="flex items-center gap-2">
-            <a href="https://t.me/+V1PyhY2kM4A3MGQ1" target="_blank" rel="noopener noreferrer" class="bg-sky-500/15 border border-sky-500/40 hover:bg-sky-500/25 text-sky-300 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 transition">
-                💬 Telegram
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <a href="https://t.me/+V1PyhY2kM4A3MGQ1" target="_blank" rel="noopener noreferrer" class="bg-sky-500/15 border border-sky-500/40 hover:bg-sky-500/25 text-sky-300 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold flex items-center gap-1 transition whitespace-nowrap">
+                💬 <span>TG</span>
             </a>
-            <a href="https://x.com/RickshawToMoon" target="_blank" rel="noopener noreferrer" class="bg-slate-800 hover:bg-slate-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 transition border border-slate-700">
-                𝕏 Follow
+            <a href="https://x.com/RickshawToMoon" target="_blank" rel="noopener noreferrer" class="bg-slate-800 hover:bg-slate-700 text-white px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold flex items-center gap-1 transition border border-slate-700 whitespace-nowrap">
+                𝕏 <span>Follow</span>
             </a>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="max-w-6xl mx-auto px-4 pt-8 pb-6 text-center">
-        <div id="inviteBanner" class="hidden mb-5 bg-emerald-950/90 border border-emerald-500/50 p-3 rounded-xl max-w-lg mx-auto text-emerald-300 text-xs font-semibold">
+    <section class="max-w-6xl mx-auto px-4 pt-7 pb-5 text-center">
+        <div id="inviteBanner" class="hidden mb-4 bg-emerald-950/90 border border-emerald-500/50 p-3 rounded-xl max-w-lg mx-auto text-emerald-300 text-xs font-semibold">
             ✨ <span id="invitedByText">Invited by Driver! 2X Nitro Multiplier Active!</span>
         </div>
 
-        <div class="inline-block bg-yellow-500/10 text-yellow-300 border border-yellow-500/30 px-4 py-1 rounded-full text-xs font-bold mb-4">
+        <div class="inline-block bg-yellow-500/10 text-yellow-300 border border-yellow-500/30 px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-bold mb-3">
             🔥 FIRST INTERSTELLAR AUTO-RICKSHAW ON SOLANA
         </div>
-        <h2 id="heroTitle" class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight mb-4 leading-tight">
+        <h2 id="heroTitle" class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight mb-3 leading-tight">
             Take the <span class="text-emerald-400">Desi Rickshaw</span> <br>Straight to <span class="text-yellow-400">$5M Moon!</span> 🌕
         </h2>
-        <p id="heroDesc" class="text-slate-400 max-w-2xl mx-auto text-xs sm:text-sm md:text-base mb-6">
-            Zero rugs, 100% Desi Jugaad. Drive your rocket-powered auto through asteroids, collect Cutting Chai boosts & SOL, and claim your share of the 10% Airdrop Pool!
+        <p id="heroDesc" class="text-slate-400 max-w-2xl mx-auto text-xs sm:text-sm md:text-base mb-5">
+            Zero rugs, 100% Desi Jugaad. Shoot FUD drones, collect Cutting Chai boosts & SOL, and claim your share of the 10% Airdrop Pool!
         </p>
 
         <!-- CA Box -->
-        <div class="max-w-xl mx-auto bg-slate-900/90 border border-slate-800 p-3.5 rounded-2xl card-glow mb-6">
+        <div class="max-w-xl mx-auto bg-slate-900/90 border border-slate-800 p-3.5 rounded-2xl card-glow mb-5">
             <div class="text-[11px] text-slate-400 mb-1.5 font-bold flex justify-between">
-                <span id="caLabel">CONTRACT ADDRESS (CA)</span>
+                <span>CONTRACT ADDRESS (CA)</span>
                 <span class="text-emerald-400 animate-pulse">● PUMP.FUN LAUNCH</span>
             </div>
             <div class="flex items-center gap-2 bg-slate-950 p-2 rounded-xl border border-slate-800">
@@ -73,7 +75,7 @@
         </div>
 
         <!-- Sawari Referral & Nitro Box -->
-        <div class="max-w-xl mx-auto bg-slate-900/80 border border-slate-800 p-4 rounded-2xl mb-6">
+        <div class="max-w-xl mx-auto bg-slate-900/80 border border-slate-800 p-4 rounded-2xl mb-4">
             <div class="flex justify-between items-center mb-2">
                 <h3 class="text-xs sm:text-sm font-extrabold text-yellow-400">🛺 Sawari Bulao (Refer 3 = 2X Nitro)</h3>
                 <span id="sawariCount" class="bg-emerald-500/20 text-emerald-300 text-xs px-3 py-1 rounded-full font-extrabold">Sawari: 0 / 3</span>
@@ -86,18 +88,69 @@
         </div>
     </section>
 
-    <!-- FULL-FEATURED SPACE RICKSHAW GAME (Original Size & Controls) -->
+    <!-- FULL-FEATURED SPACE RICKSHAW GAME -->
     <section id="gameSection" class="max-w-4xl mx-auto px-4 mb-16">
         <div class="bg-slate-900 border border-slate-800 rounded-3xl p-4 md:p-6 card-glow">
+
+            <!-- Active Driver Profile Bar (Shows Name, Wallet, Best Score & Referred Sawari) -->
+            <div id="driverProfileBar" class="hidden bg-slate-950 border border-emerald-500/40 rounded-2xl p-3.5 mb-4 space-y-2.5">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="text-xl">🪪</span>
+                        <div class="min-w-0">
+                            <div class="text-xs sm:text-sm font-black text-emerald-400 truncate">
+                                Driver: <span id="profileNameDisplay" class="text-white">@Driver</span>
+                                <span class="ml-2 text-[11px] text-yellow-400 font-bold">Best: <span id="profileBestScore">0</span> KM</span>
+                            </div>
+                            <div class="text-[11px] text-slate-400 font-mono truncate">
+                                Wallet: <span id="profileWalletDisplay" class="text-slate-300">Not set</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="addReferredSawari()" class="bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 px-2.5 py-1.5 rounded-xl text-[11px] font-bold">
+                            + Add Sawari
+                        </button>
+                        <button onclick="openWalletEditor()" class="bg-slate-800 hover:bg-slate-700 text-yellow-300 border border-slate-700 px-2.5 py-1.5 rounded-xl text-[11px] font-bold">
+                            ✏️ Edit Wallet
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Referred By & Referrals List inside Profile -->
+                <div class="pt-2 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px]">
+                    <div class="text-slate-400">
+                        Referred By: <span id="profileInvitedBy" class="text-sky-300 font-bold">Direct Entry</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-slate-400 font-semibold">Your Sawari:</span>
+                        <span id="profileReferralChips" class="flex flex-wrap gap-1 text-emerald-300 font-bold">None yet</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inline Wallet Edit Box -->
+            <div id="walletEditorBox" class="hidden bg-slate-950 border border-yellow-500/40 rounded-2xl p-3 mb-4">
+                <div class="text-xs font-bold text-yellow-400 mb-2">Update Driver Details & Solana Wallet:</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2">
+                    <input type="text" id="editTgInput" placeholder="Telegram @username" class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white outline-none">
+                    <input type="text" id="editWalletInput" placeholder="New Solana Wallet Address..." class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white outline-none">
+                </div>
+                <div class="flex justify-end gap-2">
+                    <button onclick="closeWalletEditor()" class="bg-slate-800 text-slate-300 px-3 py-1.5 rounded-lg text-xs font-bold">Cancel</button>
+                    <button onclick="saveEditedProfile()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-4 py-1.5 rounded-lg text-xs font-black">Save Changes ✅</button>
+                </div>
+            </div>
 
             <!-- Game Top Header & Live MC Progress -->
             <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
                 <div>
                     <h3 class="text-base sm:text-xl font-black text-emerald-400 flex items-center gap-1.5">
                         🚀 Space Rickshaw Runner
-                        <span id="nitroBadge" class="hidden bg-yellow-400 text-slate-950 text-[10px] px-2 py-0.5 rounded-full font-black">⚡ 2X NITRO</span>
+                        <span id="levelBadge" class="bg-purple-500/20 border border-purple-500/40 text-purple-300 text-[10px] px-2 py-0.5 rounded-full font-black">LVL 1</span>
+                        <span id="nitroBadge" class="hidden bg-yellow-400 text-slate-950 text-[10px] px-2 py-0.5 rounded-full font-black">⚡ 2X</span>
                     </h3>
-                    <p class="text-[11px] text-slate-400">Drag / Touch or Arrow Keys / WASD • ☕ Chai = Shield + 2X</p>
+                    <p class="text-[11px] text-slate-400">Drag / Arrows to Move • 🔥 FIRE / Space to Shoot Drones</p>
                 </div>
                 <div class="flex items-center gap-2">
                     <button onclick="toggleSound()" id="soundBtn" class="bg-slate-950 border border-slate-800 px-2.5 py-1.5 rounded-xl text-xs">🔊</button>
@@ -111,7 +164,7 @@
             <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 mb-3">
                 <div class="flex justify-between text-[10px] font-bold text-slate-400 mb-1">
                     <span>🌍 Earth ($0)</span>
-                    <span id="milestoneLabel" class="text-yellow-400">Stage: Launchpad</span>
+                    <span id="milestoneLabel" class="text-yellow-400">Level 1: Launchpad</span>
                     <span>🌕 Moon ($5M MC)</span>
                 </div>
                 <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
@@ -124,17 +177,28 @@
                 <canvas id="gameCanvas" class="w-full h-full cursor-pointer"></canvas>
 
                 <!-- Active Powerup Indicator -->
-                <div id="chaiIndicator" class="hidden absolute top-3 left-1/2 -translate-x-1/2 bg-amber-500/90 text-slate-950 font-black text-xs px-4 py-1 rounded-full shadow-lg animate-bounce">
+                <div id="chaiIndicator" class="hidden absolute top-3 left-1/2 -translate-x-1/2 bg-amber-500/90 text-slate-950 font-black text-xs px-4 py-1 rounded-full shadow-lg animate-bounce pointer-events-none">
                     ☕ CUTTING CHAI SHIELD ACTIVE! (2X)
                 </div>
 
+                <!-- Level Up Flash Banner -->
+                <div id="levelUpBanner" class="hidden absolute top-12 left-1/2 -translate-x-1/2 bg-purple-600/95 text-white border border-purple-300 font-black text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-xl pointer-events-none">
+                    🔥 LEVEL UP!
+                </div>
+
+                <!-- Mobile / On-Screen Fire Button (Shown during active game) -->
+                <button id="fireBtn" onpointerdown="fireLaser(event)" class="hidden absolute bottom-4 right-4 bg-gradient-to-br from-orange-500 to-rose-600 active:scale-90 text-white font-black w-16 h-16 rounded-full shadow-lg shadow-rose-600/40 border-2 border-yellow-300 flex flex-col items-center justify-center select-none z-10">
+                    <span class="text-lg leading-none">🔥</span>
+                    <span class="text-[10px] tracking-wider mt-0.5">FIRE</span>
+                </button>
+
                 <!-- Start Overlay -->
-                <div id="startOverlay" class="absolute inset-0 bg-slate-950/90 flex flex-col items-center justify-center p-5 text-center">
+                <div id="startOverlay" class="absolute inset-0 bg-slate-950/90 flex flex-col items-center justify-center p-5 text-center z-20">
                     <div class="text-5xl mb-2">🛺🔥</div>
                     <h4 class="text-2xl font-black text-white mb-1">Desi Space Rickshaw</h4>
                     <p class="text-xs text-slate-400 max-w-xs mb-4">
-                        Dodge <span class="text-rose-400 font-bold">Red FUD Candles</span> & <span class="text-orange-400 font-bold">Asteroids</span>.<br>
-                        Grab <span class="text-yellow-400 font-bold">🪙 SOL (+50)</span>, <span class="text-emerald-400 font-bold">🛺 $RICKSHAW (+100)</span> & <span class="text-amber-400 font-bold">☕ Cutting Chai</span>!
+                        Dodge <span class="text-rose-400 font-bold">Red Candles</span> & <span class="text-orange-400 font-bold">Asteroids</span>.<br>
+                        Blast <span class="text-purple-400 font-bold">👾 FUD Drones</span> for bonus coins & grab <span class="text-amber-400 font-bold">☕ Chai</span>!
                     </p>
                     <button onclick="startGame()" class="bg-gradient-to-r from-emerald-500 to-green-400 hover:from-emerald-400 hover:to-green-300 text-slate-950 font-black px-8 py-3.5 rounded-2xl text-sm shadow-lg shadow-emerald-500/30 transition transform hover:scale-105 mb-4">
                         START METER & FLY 🚀
@@ -145,14 +209,14 @@
                 </div>
 
                 <!-- Leaderboard Overlay -->
-                <div id="leaderboardOverlay" class="hidden absolute inset-0 bg-slate-950/95 flex flex-col items-center justify-center p-5 text-center">
+                <div id="leaderboardOverlay" class="hidden absolute inset-0 bg-slate-950/95 flex flex-col items-center justify-center p-5 text-center z-20">
                     <h4 class="text-xl font-black text-yellow-400 mb-3">🏆 Top Space Rickshaw Drivers</h4>
                     <div id="leaderboardList" class="w-full max-w-xs bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs space-y-1.5 mb-4 max-h-64 overflow-y-auto text-left"></div>
                     <button onclick="toggleLeaderboard()" class="bg-slate-800 text-white px-6 py-2 rounded-xl text-xs font-bold">Close</button>
                 </div>
 
                 <!-- Game Over & Airdrop Claim Overlay -->
-                <div id="gameOverOverlay" class="hidden absolute inset-0 bg-slate-950/95 flex flex-col items-center justify-center p-4 text-center overflow-y-auto">
+                <div id="gameOverOverlay" class="hidden absolute inset-0 bg-slate-950/95 flex flex-col items-center justify-center p-4 text-center overflow-y-auto z-20">
                     <h4 class="text-2xl font-black text-rose-500">💥 Meter Down! Crashed!</h4>
                     <p class="text-xs text-slate-300 mb-3">
                         Distance: <span id="finalScore" class="text-emerald-400 font-black text-base">0</span> KM •
@@ -161,11 +225,11 @@
 
                     <!-- Airdrop Registration Card -->
                     <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-2xl max-w-sm w-full mb-3 text-left">
-                        <div class="text-[11px] font-bold text-emerald-400 mb-2">🎟️ Lock Score for 10% Airdrop Pool:</div>
+                        <div class="text-[11px] font-bold text-emerald-400 mb-2">🎟️ Lock Score & Save Driver Profile:</div>
                         <input type="text" id="claimWallet" placeholder="Paste Solana Wallet Address..." class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-xs text-white mb-2 outline-none">
                         <input type="text" id="claimTg" placeholder="Your Telegram @username" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-xs text-white mb-2.5 outline-none">
                         <button onclick="submitAirdrop()" id="claimBtn" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2.5 rounded-xl text-xs transition">
-                            CLAIM AIRDROP ALLOCATION ✅
+                            SAVE & CLAIM AIRDROP ✅
                         </button>
                     </div>
 
@@ -188,7 +252,7 @@
     <!-- Tokenomics Section -->
     <section class="max-w-6xl mx-auto px-4 mb-16">
         <div class="text-center mb-8">
-            <h3 id="tokenomicsHeader" class="text-2xl sm:text-3xl font-black text-emerald-400 mb-1">Tokenomics (1 Billion Supply)</h3>
+            <h3 class="text-2xl sm:text-3xl font-black text-emerald-400 mb-1">Tokenomics (1 Billion Supply)</h3>
             <p class="text-slate-400 text-xs sm:text-sm">Fair launch on Pump.fun • 100% LP Burned on Raydium</p>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
@@ -215,21 +279,24 @@
         </div>
     </section>
 
-    <!-- Footer -->
+    <!-- Footer with Standard Meme Coin Disclaimer -->
     <footer class="max-w-6xl mx-auto px-4 py-8 border-t border-slate-800 text-center text-xs text-slate-500">
-        <p class="mb-2">© 2026 $RICKSHAW (Rickshaw To Moon). Entertainment meme token on Solana.</p>
-        <div class="flex justify-center gap-4 text-emerald-400 font-bold">
+        <div class="flex justify-center gap-4 text-emerald-400 font-bold mb-4">
             <a href="https://t.me/+V1PyhY2kM4A3MGQ1" target="_blank" rel="noopener noreferrer" class="hover:underline">Telegram Community</a>
             <span>•</span>
             <a href="https://x.com/RickshawToMoon" target="_blank" rel="noopener noreferrer" class="hover:underline">X (@RickshawToMoon)</a>
         </div>
+        <p class="max-w-2xl mx-auto text-[11px] text-slate-500 leading-relaxed mb-3">
+            <strong class="text-slate-400">Disclaimer:</strong> $RICKSHAW is a community-driven meme token created strictly for entertainment and gaming purposes. It has no intrinsic financial value and no expectation of financial return. Cryptocurrency trading involves high risk and volatility—always Do Your Own Research (DYOR) and never invest money you cannot afford to lose.
+        </p>
+        <p class="text-[11px] text-slate-600">© 2026 $RICKSHAW (Rickshaw To Moon). All rights reserved.</p>
     </footer>
 
     <script>
         // Paste your Google Apps Script Web App URL inside quotes when ready:
         const GOOGLE_SCRIPT_URL = "";
 
-        // Sound Synthesizer (Zero external audio files = 0 bandwidth)
+        // Sound Synthesizer
         let soundEnabled = true;
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         function playTone(freq, type, duration) {
@@ -262,8 +329,8 @@
                 ? `Apni <span class="text-emerald-400">Desi Rickshaw</span> ko <br>Seedha <span class="text-yellow-400">$5M Chand</span> Par Le Chalo! 🌕`
                 : `Take the <span class="text-emerald-400">Desi Rickshaw</span> <br>Straight to <span class="text-yellow-400">$5M Moon!</span> 🌕`;
             document.getElementById('heroDesc').textContent = isHinglish
-                ? `No rug pull, sirf 100% Desi Jugaad! Space mein rickshaw uda kar asteroids se bacho, Cutting Chai & SOL pakdo aur 10% Airdrop pool mein apna hissa lock karo!`
-                : `Zero rugs, 100% Desi Jugaad. Drive your rocket-powered auto through asteroids, collect Cutting Chai boosts & SOL, and claim your share of the 10% Airdrop Pool!`;
+                ? `No rug pull, sirf 100% Desi Jugaad! FUD drones ko shoot karo, Cutting Chai & SOL pakdo aur 10% Airdrop pool mein apna hissa lock karo!`
+                : `Zero rugs, 100% Desi Jugaad. Shoot FUD drones, collect Cutting Chai boosts & SOL, and claim your share of the 10% Airdrop Pool!`;
             document.getElementById('refDesc').innerHTML = isHinglish
                 ? `3 Sawari invite karo aur game mein <strong class="text-white">Permanent 2X Score & Airdrop Multiplier</strong> unlock karo!`
                 : `Invite 3 Sawaris to unlock <strong class="text-white">Permanent 2X Score & Airdrop Multiplier</strong> in the game!`;
@@ -275,25 +342,127 @@
             alert("Copied: " + val);
         }
 
-        // Sawari Referral System
-        let sawariCount = parseInt(localStorage.getItem('sawariCount') || '0');
-        let isNitroActive = sawariCount >= 3;
+        // Referral & Sawari Tracking State
         const urlParams = new URLSearchParams(window.location.search);
-        const refBy = urlParams.get('ref');
+        const refByParam = urlParams.get('ref');
+        if (refByParam && !localStorage.getItem('savedReferredBy')) {
+            localStorage.setItem('savedReferredBy', refByParam.trim());
+        }
+        const refBy = localStorage.getItem('savedReferredBy') || '';
+
+        let sawariList = JSON.parse(localStorage.getItem('sawariList') || '[]');
+        let sawariCount = Math.max(parseInt(localStorage.getItem('sawariCount') || '0'), sawariList.length);
+        let isNitroActive = sawariCount >= 3 || Boolean(refBy);
 
         if (refBy) {
             document.getElementById('inviteBanner').classList.remove('hidden');
             document.getElementById('invitedByText').textContent = `Invited by Driver ${refBy}! 2X Nitro Multiplier Active!`;
-            isNitroActive = true;
         }
+
         function updateSawariUI() {
+            sawariCount = Math.max(sawariCount, sawariList.length);
+            localStorage.setItem('sawariCount', sawariCount);
+            if (sawariCount >= 3) isNitroActive = true;
+
             document.getElementById('sawariCount').textContent = `Sawari: ${sawariCount} / 3`;
             if (isNitroActive) document.getElementById('nitroBadge').classList.remove('hidden');
+
+            const chipsEl = document.getElementById('profileReferralChips');
+            if (sawariList.length > 0) {
+                chipsEl.innerHTML = sawariList.map(person =>
+                    `<span class="bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 px-2 py-0.5 rounded-full text-[10px]">${person}</span>`
+                ).join('');
+            } else if (sawariCount > 0) {
+                chipsEl.innerHTML = `<span class="text-emerald-300">${sawariCount} Sawari Invited</span>`;
+            } else {
+                chipsEl.innerHTML = `<span class="text-slate-500 font-normal">None yet</span>`;
+            }
         }
-        updateSawariUI();
+
+        // Driver Profile & Wallet Persistence
+        function maskWallet(addr) {
+            if (!addr || addr.length < 10) return addr || "Not set";
+            return addr.slice(0, 5) + "..." + addr.slice(-5);
+        }
+
+        function loadDriverProfile() {
+            const savedTg = localStorage.getItem('savedTgHandle');
+            const savedWallet = localStorage.getItem('savedSolWallet');
+            const bestScore = parseInt(localStorage.getItem('driverBestScore') || '0');
+
+            if (savedTg || savedWallet || refBy || sawariList.length > 0) {
+                document.getElementById('driverProfileBar').classList.remove('hidden');
+                document.getElementById('profileNameDisplay').textContent = savedTg || '@Driver';
+                document.getElementById('profileWalletDisplay').textContent = maskWallet(savedWallet);
+                document.getElementById('profileBestScore').textContent = bestScore.toLocaleString();
+                document.getElementById('profileInvitedBy').textContent = refBy || 'Direct Entry';
+
+                if (savedTg) document.getElementById('claimTg').value = savedTg;
+                if (savedWallet) document.getElementById('claimWallet').value = savedWallet;
+            }
+            updateSawariUI();
+        }
+        loadDriverProfile();
+
+        function addReferredSawari() {
+            const name = prompt("Enter the @username or name of your referred Sawari:", "@SawariFriend");
+            if (name && name.trim()) {
+                const cleanName = name.trim();
+                if (!sawariList.includes(cleanName)) {
+                    sawariList.push(cleanName);
+                    localStorage.setItem('sawariList', JSON.stringify(sawariList));
+                }
+                sawariCount = Math.max(sawariCount + 1, sawariList.length);
+                localStorage.setItem('sawariCount', sawariCount);
+                if (sawariCount >= 3) isNitroActive = true;
+                loadDriverProfile();
+            }
+        }
+
+        function openWalletEditor() {
+            document.getElementById('editTgInput').value = localStorage.getItem('savedTgHandle') || '';
+            document.getElementById('editWalletInput').value = localStorage.getItem('savedSolWallet') || '';
+            document.getElementById('walletEditorBox').classList.remove('hidden');
+        }
+
+        function closeWalletEditor() {
+            document.getElementById('walletEditorBox').classList.add('hidden');
+        }
+
+        function saveEditedProfile() {
+            const newTg = document.getElementById('editTgInput').value.trim();
+            const newWallet = document.getElementById('editWalletInput').value.trim();
+            if (!newTg || !newWallet) {
+                alert("Please enter both Telegram @username and Solana Wallet Address!");
+                return;
+            }
+            localStorage.setItem('savedTgHandle', newTg);
+            localStorage.setItem('savedSolWallet', newWallet);
+            loadDriverProfile();
+            closeWalletEditor();
+
+            if (GOOGLE_SCRIPT_URL) {
+                fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        timestamp: new Date().toISOString(),
+                        wallet: newWallet,
+                        telegram: newTg,
+                        score: parseInt(localStorage.getItem('driverBestScore') || '0'),
+                        referredBy: refBy || 'Direct',
+                        sawariReferrals: sawariList.join(', '),
+                        note: 'Wallet Updated'
+                    })
+                });
+            }
+            alert("✅ Driver Profile & Solana Wallet Updated!");
+        }
 
         function generateRefLink() {
-            const handle = prompt("Enter your Telegram @username or Solana Wallet:", "@DesiDriver");
+            const defaultHandle = localStorage.getItem('savedTgHandle') || "@DesiDriver";
+            const handle = prompt("Enter your Telegram @username or Solana Wallet:", defaultHandle);
             if (handle && handle.trim()) {
                 const link = `${window.location.origin}${window.location.pathname}?ref=${encodeURIComponent(handle.trim())}`;
                 document.getElementById('refLinkInput').value = link;
@@ -301,12 +470,12 @@
                 sawariCount = Math.min(3, sawariCount + 1);
                 localStorage.setItem('sawariCount', sawariCount);
                 if (sawariCount >= 3) isNitroActive = true;
-                updateSawariUI();
+                loadDriverProfile();
                 alert("Sawari Link Copied! Share in Telegram & X to keep 2X Nitro active.");
             }
         }
 
-        // Canvas & Custom Desi Rickshaw Drawing Engine
+        // Canvas & Custom Desi Rickshaw Engine with Fire + Levels
         const canvas = document.getElementById('gameCanvas');
         const ctx = canvas.getContext('2d');
 
@@ -320,7 +489,10 @@
 
         let gameRunning = false;
         let score = 0;
+        let currentLevel = 1;
         let chaiTimer = 0;
+        let lastShotTime = 0;
+
         let stars = Array.from({ length: 45 }, () => ({
             x: Math.random() * 800,
             y: Math.random() * 600,
@@ -330,10 +502,18 @@
 
         let rickshaw = { x: 150, y: 300, w: 54, h: 74, speed: 7 };
         let items = [];
+        let bullets = [];
+        let explosions = [];
         let keys = {};
         let isDragging = false;
 
-        window.addEventListener('keydown', e => keys[e.key] = true);
+        window.addEventListener('keydown', e => {
+            keys[e.key] = true;
+            if (e.code === 'Space' && gameRunning) {
+                e.preventDefault();
+                fireLaser();
+            }
+        });
         window.addEventListener('keyup', e => keys[e.key] = false);
 
         function movePointer(clientX, clientY) {
@@ -348,6 +528,31 @@
         canvas.addEventListener('mousedown', e => { isDragging = true; movePointer(e.clientX, e.clientY); });
         canvas.addEventListener('mousemove', e => { if (isDragging) movePointer(e.clientX, e.clientY); });
         window.addEventListener('mouseup', () => isDragging = false);
+
+        function fireLaser(e) {
+            if (e) e.stopPropagation();
+            if (!gameRunning) return;
+            const now = Date.now();
+            if (now - lastShotTime < 220) return;
+            lastShotTime = now;
+
+            bullets.push({
+                x: rickshaw.x + rickshaw.w / 2 - 3,
+                y: rickshaw.y - 10,
+                w: 6,
+                h: 18,
+                speed: 11
+            });
+            playTone(950, 'square', 0.06);
+        }
+
+        function triggerLevelUpBanner(text) {
+            const el = document.getElementById('levelUpBanner');
+            el.textContent = text;
+            el.classList.remove('hidden');
+            playTone(780, 'triangle', 0.25);
+            setTimeout(() => el.classList.add('hidden'), 2200);
+        }
 
         function drawDesiRickshaw(x, y, w, h, hasShield) {
             ctx.save();
@@ -408,9 +613,16 @@
             document.getElementById('startOverlay').classList.add('hidden');
             document.getElementById('gameOverOverlay').classList.add('hidden');
             document.getElementById('leaderboardOverlay').classList.add('hidden');
+            document.getElementById('fireBtn').classList.remove('hidden');
+
             score = 0;
+            currentLevel = 1;
             chaiTimer = 0;
             items = [];
+            bullets = [];
+            explosions = [];
+            document.getElementById('levelBadge').textContent = 'LVL 1';
+
             rickshaw.x = canvas.width / 2 - rickshaw.w / 2;
             rickshaw.y = canvas.height - 95;
             gameRunning = true;
@@ -419,18 +631,31 @@
         }
 
         function spawnEntity() {
+            const spawnRate = 0.042 + (currentLevel - 1) * 0.008;
             const r = Math.random();
-            if (r < 0.042) {
-                const isFud = Math.random() > 0.45;
+            if (r < spawnRate) {
+                const roll = Math.random();
+                let kind = 'asteroid';
+                let w = 34, h = 34;
+
+                if (currentLevel >= 2 && roll < 0.42) {
+                    kind = 'drone';
+                    w = 34; h = 34;
+                } else if (roll < 0.72) {
+                    kind = 'fud';
+                    w = 22; h = 46;
+                }
+
                 items.push({
-                    kind: isFud ? 'fud' : 'asteroid',
-                    x: Math.random() * (canvas.width - 36),
+                    kind,
+                    x: Math.random() * (canvas.width - 38),
                     y: -50,
-                    w: isFud ? 22 : 34,
-                    h: isFud ? 46 : 34,
-                    speed: 3.8 + Math.min(4.5, score / 1500) + Math.random() * 2
+                    w,
+                    h,
+                    vx: kind === 'drone' ? (Math.random() > 0.5 ? 1.4 : -1.4) : 0,
+                    speed: 3.6 + (currentLevel * 0.65) + Math.random() * 1.8
                 });
-            } else if (r < 0.068) {
+            } else if (r < spawnRate + 0.028) {
                 const roll = Math.random();
                 let kind = 'sol';
                 if (roll > 0.88) kind = 'chai';
@@ -441,6 +666,7 @@
                     y: -40,
                     w: 30,
                     h: 30,
+                    vx: 0,
                     speed: 3.5 + Math.random() * 1.5
                 });
             }
@@ -466,16 +692,78 @@
             score += mult;
             document.getElementById('scoreDisplay').textContent = score.toLocaleString();
 
-            const pct = Math.min(100, (score / 5000) * 100);
+            let newLevel = 1;
+            if (score >= 4500) newLevel = 4;
+            else if (score >= 2200) newLevel = 3;
+            else if (score >= 800) newLevel = 2;
+
+            if (newLevel > currentLevel) {
+                currentLevel = newLevel;
+                document.getElementById('levelBadge').textContent = `LVL ${currentLevel}`;
+                const names = {
+                    2: '🔥 LEVEL 2: FUD Drones Unlocked! Shoot Them!',
+                    3: '⚡ LEVEL 3: Meteor Storm & High Speed!',
+                    4: '🌕 LEVEL 4: Moon Approach! Max Rewards!'
+                };
+                triggerLevelUpBanner(names[currentLevel] || `🔥 LEVEL ${currentLevel}!`);
+            }
+
+            const pct = Math.min(100, (score / 6000) * 100);
             document.getElementById('mcProgressBar').style.width = Math.max(3, pct) + '%';
-            const stage = score < 1000 ? 'Earth Orbit ($100k)' : score < 3000 ? 'Stratosphere ($1M)' : score < 5000 ? 'Approaching Moon ($3M)' : '🌕 $5M MOON REACHED!';
-            document.getElementById('milestoneLabel').textContent = stage;
+            const stageNames = {
+                1: 'Level 1: Earth Orbit ($100k)',
+                2: 'Level 2: FUD Drone Zone ($1M)',
+                3: 'Level 3: Meteor Belt ($3M)',
+                4: 'Level 4: $5M Moon Approach! 🌕'
+            };
+            document.getElementById('milestoneLabel').textContent = stageNames[currentLevel];
+
+            for (let b = bullets.length - 1; b >= 0; b--) {
+                bullets[b].y -= bullets[b].speed;
+                if (bullets[b].y < -20) bullets.splice(b, 1);
+            }
+
+            for (let ex = explosions.length - 1; ex >= 0; ex--) {
+                explosions[ex].life--;
+                if (explosions[ex].life <= 0) explosions.splice(ex, 1);
+            }
 
             spawnEntity();
 
             for (let i = items.length - 1; i >= 0; i--) {
                 const it = items[i];
                 it.y += it.speed;
+                it.x += it.vx;
+                if (it.x <= 4 || it.x >= canvas.width - it.w - 4) it.vx *= -1;
+
+                let destroyedByBullet = false;
+                if (it.kind === 'drone' || it.kind === 'asteroid') {
+                    for (let b = bullets.length - 1; b >= 0; b--) {
+                        const bul = bullets[b];
+                        if (bul.x < it.x + it.w && bul.x + bul.w > it.x && bul.y < it.y + it.h && bul.y + bul.h > it.y) {
+                            bullets.splice(b, 1);
+                            destroyedByBullet = true;
+                            explosions.push({ x: it.x + it.w / 2, y: it.y + it.h / 2, life: 16 });
+                            playTone(320, 'sawtooth', 0.14);
+
+                            items.push({
+                                kind: it.kind === 'drone' ? 'token' : 'sol',
+                                x: it.x,
+                                y: it.y,
+                                w: 30,
+                                h: 30,
+                                vx: 0,
+                                speed: 2.8
+                            });
+                            score += (it.kind === 'drone' ? 75 : 30) * mult;
+                            break;
+                        }
+                    }
+                }
+                if (destroyedByBullet) {
+                    items.splice(i, 1);
+                    continue;
+                }
 
                 const hit = rickshaw.x + 6 < it.x + it.w &&
                             rickshaw.x + rickshaw.w - 6 > it.x &&
@@ -517,9 +805,17 @@
 
             ctx.fillStyle = '#e2e8f0';
             for (const s of stars) {
-                s.y += s.speed + (chaiTimer > 0 ? 4 : 0);
+                s.y += s.speed + (chaiTimer > 0 ? 4 : 0) + (currentLevel * 0.4);
                 if (s.y > canvas.height) { s.y = 0; s.x = Math.random() * canvas.width; }
                 ctx.fillRect(s.x, s.y, s.size, s.size);
+            }
+
+            for (const bul of bullets) {
+                ctx.fillStyle = '#facc15';
+                ctx.shadowColor = '#f97316';
+                ctx.shadowBlur = 8;
+                ctx.fillRect(bul.x, bul.y, bul.w, bul.h);
+                ctx.shadowBlur = 0;
             }
 
             for (const it of items) {
@@ -527,6 +823,9 @@
                     ctx.fillStyle = '#ef4444';
                     ctx.fillRect(it.x + it.w / 2 - 1.5, it.y - 6, 3, it.h + 12);
                     ctx.fillRect(it.x, it.y, it.w, it.h);
+                } else if (it.kind === 'drone') {
+                    ctx.font = '30px sans-serif';
+                    ctx.fillText('👾', it.x, it.y + 28);
                 } else if (it.kind === 'asteroid') {
                     ctx.font = '30px sans-serif';
                     ctx.fillText('☄️', it.x, it.y + 28);
@@ -542,6 +841,11 @@
                 }
             }
 
+            for (const ex of explosions) {
+                ctx.font = '32px sans-serif';
+                ctx.fillText('💥', ex.x - 16, ex.y + 12);
+            }
+
             drawDesiRickshaw(rickshaw.x, rickshaw.y, rickshaw.w, rickshaw.h, chaiTimer > 0);
         }
 
@@ -554,9 +858,16 @@
 
         function endGame() {
             gameRunning = false;
+            document.getElementById('fireBtn').classList.add('hidden');
             document.getElementById('finalScore').textContent = score.toLocaleString();
             document.getElementById('airdropPoints').textContent = Math.floor(score / 10).toLocaleString();
             document.getElementById('gameOverOverlay').classList.remove('hidden');
+
+            const prevBest = parseInt(localStorage.getItem('driverBestScore') || '0');
+            if (score > prevBest) {
+                localStorage.setItem('driverBestScore', score);
+                loadDriverProfile();
+            }
             saveLeaderboard(score);
         }
 
@@ -591,12 +902,16 @@
                 return;
             }
             localStorage.setItem('savedTgHandle', tg);
+            localStorage.setItem('savedSolWallet', wallet);
+            loadDriverProfile();
+
             const payload = {
                 timestamp: new Date().toISOString(),
                 wallet,
                 telegram: tg,
                 score,
-                referredBy: refBy || 'Direct'
+                referredBy: refBy || 'Direct',
+                sawariReferrals: sawariList.join(', ')
             };
 
             if (GOOGLE_SCRIPT_URL) {
@@ -610,17 +925,18 @@
             let claims = JSON.parse(localStorage.getItem('rickshawClaims') || '[]');
             claims.push(payload);
             localStorage.setItem('rickshawClaims', JSON.stringify(claims));
-            document.getElementById('claimBtn').textContent = "✅ LOCKED FOR 10% AIRDROP!";
-            alert("🎉 Airdrop Points Locked! Share your score in Telegram to qualify.");
+            document.getElementById('claimBtn').textContent = "✅ SAVED & LOCKED FOR AIRDROP!";
+            alert("🎉 Driver Profile Saved & Airdrop Points Locked!");
         }
 
         function shareOnX() {
-            const txt = encodeURIComponent(`I just drove my $RICKSHAW ${score.toLocaleString()} KM into space towards $5M MC! 🛺🌕\n\nPlay & earn from the 10% Airdrop Pool 👇\n@RickshawToMoon #Solana #Pumpfun`);
+            const txt = encodeURIComponent(`I just drove my $RICKSHAW ${score.toLocaleString()} KM (Level ${currentLevel}) into space towards $5M MC! 🛺🌕\n\nPlay & earn from the 10% Airdrop Pool 👇\n@RickshawToMoon #Solana #Pumpfun`);
             window.open(`https://x.com/intent/tweet?text=${txt}`, '_blank');
         }
 
         function copyTgProof() {
-            const proof = `🛺 $RICKSHAW Space Driver Proof!\nDistance: ${score.toLocaleString()} KM\nAirdrop Points: ${Math.floor(score / 10).toLocaleString()} PTS\nReady for $5M Moon! 🚀`;
+            const handle = localStorage.getItem('savedTgHandle') || 'Driver';
+            const proof = `🛺 $RICKSHAW Space Driver Proof (${handle})!\nDistance: ${score.toLocaleString()} KM (Level ${currentLevel})\nAirdrop Points: ${Math.floor(score / 10).toLocaleString()} PTS\nReady for $5M Moon! 🚀`;
             navigator.clipboard.writeText(proof);
             alert("Proof copied! Paste it in our Telegram group with your screenshot.");
         }
