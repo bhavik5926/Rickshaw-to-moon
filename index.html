@@ -59,7 +59,7 @@
             Take the <span class="text-emerald-400">Desi Rickshaw</span> <br>Straight to <span class="text-yellow-400">$5M Moon!</span> 🌕
         </h2>
         <p id="heroDesc" class="text-slate-400 max-w-2xl mx-auto text-xs sm:text-sm md:text-base mb-5">
-            Zero rugs, 100% Desi Jugaad. Pick up space Sawari, open Mystery Boxes (🎁), grab Cutting Chai & SOL, and claim your share of the 10% Airdrop Pool!
+            Zero rugs, 100% Desi Jugaad. Pick up space Sawari, open 🎁 Mystery Boxes, grab Cutting Chai & SOL, and claim your share of the 10% Airdrop Pool!
         </p>
 
         <!-- CA Box -->
@@ -92,7 +92,7 @@
     <section id="gameSection" class="max-w-4xl mx-auto px-4 mb-16">
         <div class="bg-slate-900 border border-slate-800 rounded-3xl p-4 md:p-6 card-glow">
 
-            <!-- Active Driver Profile Bar (Shows Name, Wallet, Best Score & Referred Sawari) -->
+            <!-- Active Driver Profile Bar -->
             <div id="driverProfileBar" class="hidden bg-slate-950 border border-emerald-500/40 rounded-2xl p-3.5 mb-4 space-y-2.5">
                 <div class="flex flex-wrap justify-between items-center gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
@@ -148,10 +148,10 @@
                     <h3 class="text-base sm:text-xl font-black text-emerald-400 flex items-center flex-wrap gap-1.5">
                         🚀 Space Rickshaw Runner
                         <span id="levelBadge" class="bg-purple-500/20 border border-purple-500/40 text-purple-300 text-[10px] px-2 py-0.5 rounded-full font-black">LVL 1</span>
-                        <span id="onboardBadge" class="bg-sky-500/20 border border-sky-500/40 text-sky-300 text-[10px] px-2 py-0.5 rounded-full font-black">🧑‍🚀 Sawari: 0</span>
+                        <span id="passengerBadge" class="bg-sky-500/20 border border-sky-500/40 text-sky-300 text-[10px] px-2 py-0.5 rounded-full font-black">🧑‍🚀 Sawari: 0</span>
                         <span id="nitroBadge" class="hidden bg-yellow-400 text-slate-950 text-[10px] px-2 py-0.5 rounded-full font-black">⚡ 2X</span>
                     </h3>
-                    <p class="text-[11px] text-slate-400">Drag / Touch or Arrow Keys / WASD • Pick Sawari & 🎁 Mystery Boxes!</p>
+                    <p class="text-[11px] text-slate-400">Drag / Arrows to Move • Pick up 🧑‍🚀 Sawari & 🎁 Mystery Boxes!</p>
                 </div>
                 <div class="flex items-center gap-2">
                     <button onclick="toggleSound()" id="soundBtn" class="bg-slate-950 border border-slate-800 px-2.5 py-1.5 rounded-xl text-xs">🔊</button>
@@ -165,7 +165,7 @@
             <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 mb-3">
                 <div class="flex justify-between text-[10px] font-bold text-slate-400 mb-1">
                     <span>🌍 Earth ($0)</span>
-                    <span id="milestoneLabel" class="text-yellow-400">Level 1: Earth Orbit</span>
+                    <span id="milestoneLabel" class="text-yellow-400">Level 1: Launchpad</span>
                     <span>🌕 Moon ($5M MC)</span>
                 </div>
                 <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
@@ -173,32 +173,27 @@
                 </div>
             </div>
 
-            <!-- Game Canvas Container (Original Responsive Aspect Ratio) -->
+            <!-- Game Canvas Container -->
             <div id="canvasWrapper" class="relative w-full aspect-[3/4] sm:aspect-[4/3] md:aspect-[16/9] bg-slate-950 rounded-2xl overflow-hidden border border-slate-800">
                 <canvas id="gameCanvas" class="w-full h-full cursor-pointer"></canvas>
 
                 <!-- Active Powerup Indicator -->
-                <div id="chaiIndicator" class="hidden absolute top-3 left-1/2 -translate-x-1/2 bg-amber-500/90 text-slate-950 font-black text-xs px-4 py-1 rounded-full shadow-lg animate-bounce pointer-events-none">
+                <div id="chaiIndicator" class="hidden absolute top-3 left-1/2 -translate-x-1/2 bg-amber-500/90 text-slate-950 font-black text-xs px-4 py-1 rounded-full shadow-lg animate-bounce pointer-events-none z-10">
                     ☕ CUTTING CHAI SHIELD ACTIVE! (2X)
                 </div>
 
-                <!-- Level Up Flash Banner -->
-                <div id="levelUpBanner" class="hidden absolute top-12 left-1/2 -translate-x-1/2 bg-purple-600/95 text-white border border-purple-300 font-black text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-xl pointer-events-none">
-                    🔥 LEVEL UP!
-                </div>
-
-                <!-- Sawari / Mystery Box Event Toast -->
-                <div id="eventToast" class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 bg-slate-900/95 text-yellow-300 border border-yellow-400/50 font-extrabold text-[11px] sm:text-xs px-4 py-2 rounded-2xl shadow-xl pointer-events-none text-center max-w-[90%]">
-                    🎁 Surprise!
+                <!-- Mystery Box / Level Up Toast Banner -->
+                <div id="mysteryToast" class="hidden absolute top-12 left-1/2 -translate-x-1/2 bg-slate-900/95 text-yellow-300 border border-yellow-400/60 font-black text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-xl pointer-events-none z-10 whitespace-nowrap">
+                    🎁 MYSTERY BOX!
                 </div>
 
                 <!-- Start Overlay -->
                 <div id="startOverlay" class="absolute inset-0 bg-slate-950/90 flex flex-col items-center justify-center p-5 text-center z-20">
                     <div class="text-5xl mb-2">🛺🎁</div>
                     <h4 class="text-2xl font-black text-white mb-1">Desi Space Rickshaw</h4>
-                    <p class="text-xs text-slate-400 max-w-sm mb-4">
-                        Dodge <span class="text-rose-400 font-bold">Red FUD Candles</span> & <span class="text-orange-400 font-bold">Asteroids</span>.<br>
-                        Pick up <span class="text-sky-300 font-bold">🧑‍🚀 Sawari</span>, open <span class="text-pink-400 font-bold">🎁 Mystery Boxes</span>, grab <span class="text-yellow-400 font-bold">🪙 SOL</span> & <span class="text-amber-400 font-bold">☕ Chai</span>!
+                    <p class="text-xs text-slate-400 max-w-xs mb-4">
+                        Dodge <span class="text-rose-400 font-bold">Red Candles</span> & <span class="text-orange-400 font-bold">Asteroids</span>.<br>
+                        Pick up <span class="text-sky-400 font-bold">🧑‍🚀 Sawari</span>, open <span class="text-yellow-400 font-bold">🎁 Mystery Boxes</span> & grab <span class="text-amber-400 font-bold">☕ Chai</span>!
                     </p>
                     <button onclick="startGame()" class="bg-gradient-to-r from-emerald-500 to-green-400 hover:from-emerald-400 hover:to-green-300 text-slate-950 font-black px-8 py-3.5 rounded-2xl text-sm shadow-lg shadow-emerald-500/30 transition transform hover:scale-105 mb-4">
                         START METER & FLY 🚀
@@ -220,8 +215,8 @@
                     <h4 class="text-2xl font-black text-rose-500">💥 Meter Down! Crashed!</h4>
                     <p class="text-xs text-slate-300 mb-3">
                         Distance: <span id="finalScore" class="text-emerald-400 font-black text-base">0</span> KM •
-                        Sawari Picked: <span id="finalSawariOnboard" class="text-sky-300 font-black">0</span> •
-                        Airdrop PTS: <span id="airdropPoints" class="text-yellow-400 font-black">0</span>
+                        Sawari: <span id="finalPassengers" class="text-sky-400 font-black">0</span> •
+                        Airdrop Points: <span id="airdropPoints" class="text-yellow-400 font-black">0</span> PTS
                     </p>
 
                     <!-- Airdrop Registration Card -->
@@ -294,8 +289,48 @@
     </footer>
 
     <script>
-        // Paste your Google Apps Script Web App URL inside quotes when ready:
-        const GOOGLE_SCRIPT_URL = "";
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbynbQKAmnbJoU5D6XWr-IQGJfsgTbQGxgnSh8-m1vVskvhkA9uM-lH6t9m5B9NtG1W5/exec";
+
+        // IP & Unique Visitor Tracking (1 IP = 1 Row in Sheet)
+        let visitorIp = localStorage.getItem('visitorPublicIp') || "";
+        const deviceInfo = `${navigator.platform || 'Mobile'} (${window.innerWidth}x${window.innerHeight})`;
+
+        async function sendTrackingData(extraPayload = {}) {
+            if (!GOOGLE_SCRIPT_URL) return;
+            try {
+                if (!visitorIp) {
+                    const res = await fetch("https://api.ipify.org?format=json");
+                    const ipData = await res.json();
+                    if (ipData && ipData.ip) {
+                        visitorIp = ipData.ip;
+                        localStorage.setItem('visitorPublicIp', visitorIp);
+                    }
+                }
+                const bodyData = Object.assign({
+                    timestamp: new Date().toISOString(),
+                    ip: visitorIp || "Unknown",
+                    telegram: localStorage.getItem('savedTgHandle') || "",
+                    wallet: localStorage.getItem('savedSolWallet') || "",
+                    score: parseInt(localStorage.getItem('driverBestScore') || '0'),
+                    referredBy: localStorage.getItem('savedReferredBy') || 'Direct',
+                    sawariReferrals: JSON.parse(localStorage.getItem('sawariList') || '[]').join(', '),
+                    device: deviceInfo
+                }, extraPayload);
+
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(bodyData)
+                });
+            } catch (err) {}
+        }
+
+        // Send initial visit once per browser session
+        if (!sessionStorage.getItem('visitLogged')) {
+            sessionStorage.setItem('visitLogged', '1');
+            sendTrackingData();
+        }
 
         // Sound Synthesizer
         let soundEnabled = true;
@@ -330,8 +365,8 @@
                 ? `Apni <span class="text-emerald-400">Desi Rickshaw</span> ko <br>Seedha <span class="text-yellow-400">$5M Chand</span> Par Le Chalo! 🌕`
                 : `Take the <span class="text-emerald-400">Desi Rickshaw</span> <br>Straight to <span class="text-yellow-400">$5M Moon!</span> 🌕`;
             document.getElementById('heroDesc').textContent = isHinglish
-                ? `No rug pull, sirf 100% Desi Jugaad! Space Sawari bithao, Mystery Box (🎁) kholo, Cutting Chai & SOL pakdo aur 10% Airdrop pool mein hissa lock karo!`
-                : `Zero rugs, 100% Desi Jugaad. Pick up space Sawari, open Mystery Boxes (🎁), grab Cutting Chai & SOL, and claim your share of the 10% Airdrop Pool!`;
+                ? `No rug pull, sirf 100% Desi Jugaad! Sawari pick karo, 🎁 Mystery Boxes kholo, Cutting Chai & SOL pakdo aur 10% Airdrop pool mein apna hissa lock karo!`
+                : `Zero rugs, 100% Desi Jugaad. Pick up space Sawari, open 🎁 Mystery Boxes, grab Cutting Chai & SOL, and claim your share of the 10% Airdrop Pool!`;
             document.getElementById('refDesc').innerHTML = isHinglish
                 ? `3 Sawari invite karo aur game mein <strong class="text-white">Permanent 2X Score & Airdrop Multiplier</strong> unlock karo!`
                 : `Invite 3 Sawaris to unlock <strong class="text-white">Permanent 2X Score & Airdrop Multiplier</strong> in the game!`;
@@ -417,6 +452,7 @@
                 localStorage.setItem('sawariCount', sawariCount);
                 if (sawariCount >= 3) isNitroActive = true;
                 loadDriverProfile();
+                sendTrackingData();
             }
         }
 
@@ -441,23 +477,7 @@
             localStorage.setItem('savedSolWallet', newWallet);
             loadDriverProfile();
             closeWalletEditor();
-
-            if (GOOGLE_SCRIPT_URL) {
-                fetch(GOOGLE_SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        timestamp: new Date().toISOString(),
-                        wallet: newWallet,
-                        telegram: newTg,
-                        score: parseInt(localStorage.getItem('driverBestScore') || '0'),
-                        referredBy: refBy || 'Direct',
-                        sawariReferrals: sawariList.join(', '),
-                        note: 'Wallet Updated'
-                    })
-                });
-            }
+            sendTrackingData({ telegram: newTg, wallet: newWallet });
             alert("✅ Driver Profile & Solana Wallet Updated!");
         }
 
@@ -472,11 +492,12 @@
                 localStorage.setItem('sawariCount', sawariCount);
                 if (sawariCount >= 3) isNitroActive = true;
                 loadDriverProfile();
+                sendTrackingData();
                 alert("Sawari Link Copied! Share in Telegram & X to keep 2X Nitro active.");
             }
         }
 
-        // Canvas & Custom Desi Rickshaw Engine (Sawari Pickup + Mystery Box + Levels)
+        // Canvas & Custom Desi Rickshaw Engine (Sawari Pickup + Mystery Box)
         const canvas = document.getElementById('gameCanvas');
         const ctx = canvas.getContext('2d');
 
@@ -490,18 +511,12 @@
 
         let gameRunning = false;
         let score = 0;
-        let sawariOnboard = 0;
+        let passengersPicked = 0;
         let currentLevel = 1;
         let chaiTimer = 0;
         let toastTimeout = null;
 
         const sawariEmojis = ['🧑‍🚀', '🐼', '👽', '🧔‍♂️'];
-        const funnyMysteryLines = [
-            '🛺 Meter fast chal raha hai! +120 KM!',
-            '☕ Garam Cutting Chai mili! Shield + 2X ON!',
-            '🚀 Jugaad Booster! +250 Bonus KM!',
-            '🪙 Chand ka coin gira! +150 Bonus KM!'
-        ];
 
         let stars = Array.from({ length: 45 }, () => ({
             x: Math.random() * 800,
@@ -531,20 +546,39 @@
         canvas.addEventListener('mousemove', e => { if (isDragging) movePointer(e.clientX, e.clientY); });
         window.addEventListener('mouseup', () => isDragging = false);
 
-        function showEventToast(message) {
-            const el = document.getElementById('eventToast');
-            el.textContent = message;
-            el.classList.remove('hidden');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => el.classList.add('hidden'), 1900);
-        }
-
-        function triggerLevelUpBanner(text) {
-            const el = document.getElementById('levelUpBanner');
+        function showToast(text) {
+            const el = document.getElementById('mysteryToast');
             el.textContent = text;
             el.classList.remove('hidden');
-            playTone(780, 'triangle', 0.25);
-            setTimeout(() => el.classList.add('hidden'), 2200);
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => el.classList.add('hidden'), 2000);
+        }
+
+        function triggerMysteryBox(mult) {
+            playTone(980, 'triangle', 0.22);
+            const outcomes = [
+                () => {
+                    const bonus = 250 * mult;
+                    score += bonus;
+                    showToast(`🎁 Mystery Box: +${bonus} Bonus KM!`);
+                },
+                () => {
+                    chaiTimer = 320;
+                    showToast('🎁 Mystery Box: ☕ Cutting Chai Shield!');
+                },
+                () => {
+                    passengersPicked += 1;
+                    score += 120 * mult;
+                    document.getElementById('passengerBadge').textContent = `🧑‍🚀 Sawari: ${passengersPicked}`;
+                    showToast('🎁 Mystery Box: +1 VIP Sawari Onboard!');
+                },
+                () => {
+                    score += 150 * mult;
+                    showToast('🎁 Mystery Box: Jugaad Meter Boost +150 KM!');
+                }
+            ];
+            const pick = outcomes[Math.floor(Math.random() * outcomes.length)];
+            pick();
         }
 
         function drawDesiRickshaw(x, y, w, h, hasShield) {
@@ -606,15 +640,14 @@
             document.getElementById('startOverlay').classList.add('hidden');
             document.getElementById('gameOverOverlay').classList.add('hidden');
             document.getElementById('leaderboardOverlay').classList.add('hidden');
-            document.getElementById('eventToast').classList.add('hidden');
 
             score = 0;
-            sawariOnboard = 0;
+            passengersPicked = 0;
             currentLevel = 1;
             chaiTimer = 0;
             items = [];
             document.getElementById('levelBadge').textContent = 'LVL 1';
-            document.getElementById('onboardBadge').textContent = '🧑‍🚀 Sawari: 0';
+            document.getElementById('passengerBadge').textContent = '🧑‍🚀 Sawari: 0';
 
             rickshaw.x = canvas.width / 2 - rickshaw.w / 2;
             rickshaw.y = canvas.height - 95;
@@ -623,62 +656,36 @@
             requestAnimationFrame(gameLoop);
         }
 
-        function openMysteryBox(mult) {
-            const outcome = Math.floor(Math.random() * 4);
-            playTone(920, 'triangle', 0.22);
-            if (outcome === 0) {
-                const bonus = 120 * mult;
-                score += bonus;
-                showEventToast(`${funnyMysteryLines[0]} (+${bonus} KM)`);
-            } else if (outcome === 1) {
-                chaiTimer = 320;
-                showEventToast(funnyMysteryLines[1]);
-            } else if (outcome === 2) {
-                const bonus = 250 * mult;
-                score += bonus;
-                showEventToast(`${funnyMysteryLines[2]} (+${bonus} KM)`);
-            } else {
-                const bonus = 150 * mult;
-                score += bonus;
-                sawariOnboard += 1;
-                document.getElementById('onboardBadge').textContent = `🧑‍🚀 Sawari: ${sawariOnboard}`;
-                showEventToast(`🎁 +1 Space Sawari & +${bonus} KM!`);
-            }
-        }
-
         function spawnEntity() {
-            const hazardChance = 0.04 + (currentLevel - 1) * 0.008;
+            const spawnRate = 0.044 + (currentLevel - 1) * 0.008;
             const r = Math.random();
-
-            if (r < hazardChance) {
-                const isFud = Math.random() > 0.45;
+            if (r < spawnRate) {
+                const isFud = Math.random() < 0.52;
                 items.push({
                     kind: isFud ? 'fud' : 'asteroid',
-                    x: Math.random() * (canvas.width - 36),
+                    x: Math.random() * (canvas.width - 38),
                     y: -50,
                     w: isFud ? 22 : 34,
                     h: isFud ? 46 : 34,
-                    speed: 3.6 + (currentLevel * 0.65) + Math.random() * 1.8
+                    speed: 3.7 + (currentLevel * 0.65) + Math.random() * 1.8
                 });
-            } else if (r < hazardChance + 0.036) {
+            } else if (r < spawnRate + 0.036) {
                 const roll = Math.random();
                 let kind = 'sol';
                 let emoji = '🪙';
-
                 if (roll > 0.88) {
                     kind = 'chai';
                     emoji = '☕';
                 } else if (roll > 0.74) {
                     kind = 'mystery';
                     emoji = '🎁';
-                } else if (roll > 0.52) {
+                } else if (roll > 0.54) {
                     kind = 'sawari';
                     emoji = sawariEmojis[Math.floor(Math.random() * sawariEmojis.length)];
-                } else if (roll > 0.28) {
+                } else if (roll > 0.32) {
                     kind = 'token';
                     emoji = '🛺';
                 }
-
                 items.push({
                     kind,
                     emoji,
@@ -686,7 +693,7 @@
                     y: -40,
                     w: 32,
                     h: 32,
-                    speed: 3.4 + Math.random() * 1.4
+                    speed: 3.5 + Math.random() * 1.5
                 });
             }
         }
@@ -711,7 +718,6 @@
             score += mult;
             document.getElementById('scoreDisplay').textContent = score.toLocaleString();
 
-            // Level Progression
             let newLevel = 1;
             if (score >= 4500) newLevel = 4;
             else if (score >= 2200) newLevel = 3;
@@ -720,21 +726,21 @@
             if (newLevel > currentLevel) {
                 currentLevel = newLevel;
                 document.getElementById('levelBadge').textContent = `LVL ${currentLevel}`;
-                const levelMessages = {
-                    2: '🔥 LEVEL 2: FUD Zone! Watch Out & Pick Sawari!',
-                    3: '⚡ LEVEL 3: Meteor Belt! More 🎁 Mystery Boxes!',
-                    4: '🌕 LEVEL 4: Moon Approach! Maximum Speed!'
+                const lvlNames = {
+                    2: '🔥 LEVEL 2: High Orbit!',
+                    3: '⚡ LEVEL 3: Meteor Rush!',
+                    4: '🌕 LEVEL 4: Moon Approach!'
                 };
-                triggerLevelUpBanner(levelMessages[currentLevel] || `🔥 LEVEL ${currentLevel}!`);
+                showToast(lvlNames[currentLevel] || `🔥 LEVEL ${currentLevel}!`);
             }
 
             const pct = Math.min(100, (score / 6000) * 100);
             document.getElementById('mcProgressBar').style.width = Math.max(3, pct) + '%';
             const stageNames = {
                 1: 'Level 1: Earth Orbit ($100k)',
-                2: 'Level 2: FUD Zone ($1M)',
+                2: 'Level 2: Starlight Highway ($1M)',
                 3: 'Level 3: Meteor Belt ($3M)',
-                4: 'Level 4: Moon Approach ($5M) 🌕'
+                4: 'Level 4: $5M Moon Approach! 🌕'
             };
             document.getElementById('milestoneLabel').textContent = stageNames[currentLevel];
 
@@ -761,17 +767,15 @@
                         items.splice(i, 1);
                         continue;
                     } else if (it.kind === 'sawari') {
-                        sawariOnboard += 1;
-                        const bonus = 80 * mult;
-                        score += bonus;
-                        document.getElementById('onboardBadge').textContent = `🧑‍🚀 Sawari: ${sawariOnboard}`;
+                        passengersPicked += 1;
+                        score += 120 * mult;
+                        document.getElementById('passengerBadge').textContent = `🧑‍🚀 Sawari: ${passengersPicked}`;
                         playTone(740, 'sine', 0.14);
-                        showEventToast(`${it.emoji} Sawari Bithaya! +${bonus} KM`);
                         items.splice(i, 1);
                         continue;
                     } else if (it.kind === 'mystery') {
                         items.splice(i, 1);
-                        openMysteryBox(mult);
+                        triggerMysteryBox(mult);
                         continue;
                     } else if (it.kind === 'chai') {
                         chaiTimer = 300;
@@ -828,17 +832,20 @@
 
         function endGame() {
             gameRunning = false;
+            const totalPts = Math.floor(score / 10) + (passengersPicked * 15);
             document.getElementById('finalScore').textContent = score.toLocaleString();
-            document.getElementById('finalSawariOnboard').textContent = sawariOnboard;
-            document.getElementById('airdropPoints').textContent = Math.floor(score / 10).toLocaleString();
+            document.getElementById('finalPassengers').textContent = passengersPicked;
+            document.getElementById('airdropPoints').textContent = totalPts.toLocaleString();
             document.getElementById('gameOverOverlay').classList.remove('hidden');
 
             const prevBest = parseInt(localStorage.getItem('driverBestScore') || '0');
+            const updatedBest = Math.max(prevBest, score);
             if (score > prevBest) {
                 localStorage.setItem('driverBestScore', score);
                 loadDriverProfile();
             }
             saveLeaderboard(score);
+            sendTrackingData({ score: updatedBest });
         }
 
         function saveLeaderboard(newScore) {
@@ -875,24 +882,19 @@
             localStorage.setItem('savedSolWallet', wallet);
             loadDriverProfile();
 
+            const bestScore = Math.max(parseInt(localStorage.getItem('driverBestScore') || '0'), score);
+            localStorage.setItem('driverBestScore', bestScore);
+
             const payload = {
                 timestamp: new Date().toISOString(),
                 wallet,
                 telegram: tg,
-                score,
-                sawariOnboard,
+                score: bestScore,
                 referredBy: refBy || 'Direct',
                 sawariReferrals: sawariList.join(', ')
             };
 
-            if (GOOGLE_SCRIPT_URL) {
-                fetch(GOOGLE_SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-            }
+            sendTrackingData(payload);
             let claims = JSON.parse(localStorage.getItem('rickshawClaims') || '[]');
             claims.push(payload);
             localStorage.setItem('rickshawClaims', JSON.stringify(claims));
@@ -901,13 +903,14 @@
         }
 
         function shareOnX() {
-            const txt = encodeURIComponent(`I drove my $RICKSHAW ${score.toLocaleString()} KM (Level ${currentLevel}, ${sawariOnboard} Sawari) towards $5M MC! 🛺🌕\n\nPlay & earn from the 10% Airdrop Pool 👇\n@RickshawToMoon #Solana #Pumpfun`);
+            const txt = encodeURIComponent(`I just drove my $RICKSHAW ${score.toLocaleString()} KM (Level ${currentLevel}, ${passengersPicked} Sawari) towards $5M MC! 🛺🌕\n\nPlay & earn from the 10% Airdrop Pool 👇\n@RickshawToMoon #Solana #Pumpfun`);
             window.open(`https://x.com/intent/tweet?text=${txt}`, '_blank');
         }
 
         function copyTgProof() {
             const handle = localStorage.getItem('savedTgHandle') || 'Driver';
-            const proof = `🛺 $RICKSHAW Space Driver Proof (${handle})!\nDistance: ${score.toLocaleString()} KM (Level ${currentLevel})\nSawari Onboard: ${sawariOnboard}\nAirdrop Points: ${Math.floor(score / 10).toLocaleString()} PTS\nReady for $5M Moon! 🚀`;
+            const totalPts = Math.floor(score / 10) + (passengersPicked * 15);
+            const proof = `🛺 $RICKSHAW Space Driver Proof (${handle})!\nDistance: ${score.toLocaleString()} KM (Level ${currentLevel})\nSawari Picked: ${passengersPicked}\nAirdrop Points: ${totalPts.toLocaleString()} PTS\nReady for $5M Moon! 🚀`;
             navigator.clipboard.writeText(proof);
             alert("Proof copied! Paste it in our Telegram group with your screenshot.");
         }
